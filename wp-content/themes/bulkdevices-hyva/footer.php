@@ -74,24 +74,6 @@ $footer_groups = bdus_footer_link_groups();
                             </li>
                         <?php endforeach; ?>
                     </ul>
-                    <div class="site-footer-middle__extra">
-                        <p class="site-footer-middle__extra-title">Follow us</p>
-                        <ul class="site-footer-middle__social">
-                            <?php foreach ($social_links as $social) : ?>
-                                <li>
-                                    <a
-                                        href="<?php echo esc_url($social['url']); ?>"
-                                        class="site-footer-middle__social-link"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="<?php echo esc_attr($social['label']); ?>"
-                                    >
-                                        <?php echo bdus_social_icon($social['icon']); ?>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
                 </div>
 
                 <div class="site-footer-middle__column">
