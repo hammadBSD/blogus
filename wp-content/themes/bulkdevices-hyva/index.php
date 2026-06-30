@@ -7,8 +7,9 @@ get_header();
 
 $list_per_page = 6;
 $current_page = max(1, (int) get_query_var('paged'));
+$is_blog_home = is_home() || is_front_page();
 $is_first_page = $current_page === 1;
-$main_class = 'bdus-blog-main' . ($is_first_page ? '' : ' bdus-blog-main--list-only');
+$main_class = 'bdus-blog-main' . ($is_blog_home && $is_first_page ? '' : ' bdus-blog-main--list-only');
 ?>
 
 <div class="<?php echo esc_attr($main_class); ?>">
@@ -30,7 +31,7 @@ $main_class = 'bdus-blog-main' . ($is_first_page ? '' : ' bdus-blog-main--list-o
         </div>
     </div>
 
-    <?php if ($is_first_page) : ?>
+    <?php if ($is_blog_home && $is_first_page) : ?>
         <?php
         $recent = bdus_get_recent_posts(8);
         $featured = array_slice($recent, 0, 3);

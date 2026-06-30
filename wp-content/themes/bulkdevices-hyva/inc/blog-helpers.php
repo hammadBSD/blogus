@@ -10,15 +10,57 @@ if (!defined('ABSPATH')) {
 /**
  * @return WP_Post[]
  */
-function bdus_get_recent_posts(int $count = 8): array
+function bdus_get_recent_posts(int $count = 8, int $exclude_id = 0): array
 {
-    return get_posts([
+    $args = [
         'numberposts' => $count,
         'post_status' => 'publish',
         'orderby' => 'date',
         'order' => 'DESC',
         'suppress_filters' => false,
+    ];
+
+    if ($exclude_id > 0) {
+        $args['exclude'] = [$exclude_id];
+    }
+
+    return get_posts($args);
+}
+
+/**
+ * @return WP_Term[]
+ */
+function bdus_get_blog_categories(): array
+{
+    $terms = get_categories([
+        'hide_empty' => true,
+        'orderby' => 'name',
+        'order' => 'ASC',
     ]);
+
+    return is_array($terms) ? $terms : [];
+}
+
+function bdus_post_excerpt_text(WP_Post $post, int $word_limit = 40): string
+{
+    $excerpt = trim(get_the_excerpt($post));
+    if ($excerpt !== '') {
+        return $excerpt;
+    }
+
+    $content = wp_strip_all_tags($post->post_content);
+    if ($content === '') {
+        return '';
+    }
+
+    return wp_trim_words($content, $word_limit, '…');
+}
+
+function bdus_post_comments_label(WP_Post $post): string
+{
+    $count = (int) get_comments_number($post);
+
+    return $count === 1 ? '1 Comment' : sprintf('%d Comments', $count);
 }
 
 /**
@@ -110,6 +152,38 @@ function bdus_render_pagination(int $current_page, int $total_pages): void
         'end_size' => 1,
     ]);
 
+    bdus_render_pagination_links($links);
+}
+
+function bdus_render_query_pagination(): void
+{
+    global $wp_query;
+
+    $total_pages = (int) $wp_query->max_num_pages;
+    if ($total_pages <= 1) {
+        return;
+    }
+
+    $current_page = max(1, (int) get_query_var('paged'));
+
+    $links = paginate_links([
+        'total' => $total_pages,
+        'current' => $current_page,
+        'type' => 'array',
+        'prev_text' => '&lsaquo;',
+        'next_text' => '&rsaquo;',
+        'mid_size' => 1,
+        'end_size' => 1,
+    ]);
+
+    bdus_render_pagination_links($links);
+}
+
+/**
+ * @param array<int, string>|false|null $links
+ */
+function bdus_render_pagination_links($links): void
+{
     if (empty($links) || !is_array($links)) {
         return;
     }

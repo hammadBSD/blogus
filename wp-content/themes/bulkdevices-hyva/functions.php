@@ -52,7 +52,7 @@ add_action('wp_enqueue_scripts', static function (): void {
         $theme_version
     );
 
-    if (is_home() || is_front_page() || is_single() || is_page()) {
+    if (is_home() || is_front_page() || is_single() || is_page() || is_archive() || is_search()) {
         wp_enqueue_style(
             'bdus-blog-home',
             get_template_directory_uri() . '/css/blog-home.css',
