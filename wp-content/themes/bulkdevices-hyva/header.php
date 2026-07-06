@@ -33,10 +33,10 @@
             <div class="bdus-header__logo-wrap">
                 <a class="flex items-center justify-center text-xl font-medium" href="<?php echo esc_url(bdus_store_url()); ?>" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">
                     <img
-                        src="<?php echo esc_url(bdus_static_url('images/logo.svg')); ?>"
-                        alt="BulkDevices"
-                        width="189"
-                        height="64"
+                        src="<?php echo esc_url(bdus_logo_url()); ?>"
+                        alt="Bulkdevices"
+                        width="162"
+                        height="47"
                         loading="eager"
                     >
                 </a>

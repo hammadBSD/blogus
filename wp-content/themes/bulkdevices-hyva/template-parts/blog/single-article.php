@@ -15,9 +15,9 @@ $comments_url = get_comments_link($post);
 <header class="bdus-single-header">
     <h1 class="bdus-single-header__title entry-title"><?php the_title(); ?></h1>
 
-    <?php if ($excerpt !== '') : ?>
+    <!-- <?php if ($excerpt !== '') : ?>
         <p class="bdus-single-header__excerpt"><?php echo esc_html($excerpt); ?></p>
-    <?php endif; ?>
+    <?php endif; ?> -->
 </header>
 
 <?php if (has_post_thumbnail()) : ?>

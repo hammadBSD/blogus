@@ -4,11 +4,23 @@
  */
 
 if (!defined('BDUS_STORE_URL')) {
-    define('BDUS_STORE_URL', 'https://bdusrevamp.bsdtechs.com');
+    define('BDUS_STORE_URL', 'https://bulkdevices.com');
 }
 
 if (!defined('BDUS_STATIC_URL')) {
     define('BDUS_STATIC_URL', BDUS_STORE_URL . '/static/frontend/BulkDevices/hyva/en_US');
+}
+
+if (!defined('BDUS_LOGO_URL')) {
+    define('BDUS_LOGO_URL', BDUS_STORE_URL . '/media/logo/stores/1/bdlogo.webp');
+}
+
+/**
+ * Store logo URL (matches Magento admin upload).
+ */
+function bdus_logo_url(): string
+{
+    return BDUS_LOGO_URL;
 }
 
 /**
@@ -44,7 +56,6 @@ function bdus_header_quick_links(): array
         ['label' => 'Motherboards', 'path' => 'motherboards'],
         ['label' => 'Switches', 'path' => 'networking-devices/switches'],
         ['label' => 'Storage', 'path' => 'storage-devices'],
-        ['label' => 'Blog', 'path' => 'blog'],
     ];
 }
 
